@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil - Nama Kamu</title>
+    <style>
+:root { --utama:#2f5597; --aksen:#ed7d31; --terang:#eaf0fb; --teks:#222; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:"Segoe UI", Arial, sans-serif; color:var(--teks); background:#fff; line-height:1.6; }
+.page { max-width:1000px; margin:20px auto; border:2px solid var(--utama); }
+
+header { display:flex; gap:20px; padding:20px; align-items:flex-start; border-bottom:3px solid var(--aksen); }
+.foto-profil { width:200px; height:230px; object-fit:cover; border:2px solid var(--utama); }
+.biodata { flex:1; }
+.biodata h1 { margin:0 0 8px; color:var(--utama); }
+.biodata table { border-collapse:collapse; font-size:.95rem; }
+.biodata td { padding:2px 10px 2px 0; vertical-align:top; }
+.biodata td:first-child { font-weight:bold; white-space:nowrap; }
+.kategori { min-width:130px; text-align:right; }
+.kategori h3 { margin:0; text-decoration:underline; }
+.kategori ul { list-style:none; margin:6px 0 0; padding:0; }
+a { color:#0b5ed7; }
+
+main { padding:20px; }
+article section { margin-bottom:12px; }
+article h2 { color:var(--utama); border-left:5px solid var(--aksen); padding-left:10px; margin:0 0 6px; font-size:1.2rem; }
+article p { text-align:justify; margin:0; }
+
+.media-row { display:grid; grid-template-columns:1.2fr 1fr 1fr; gap:16px; margin-top:16px; }
+.box { border:2px solid var(--utama); padding:12px; background:var(--terang); }
+.box h3 { margin:0 0 8px; color:var(--utama); }
+video { width:100%; display:block; background:#000; }
+.galeri { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.galeri img { width:100%; aspect-ratio:1/1; object-fit:cover; border:1px solid var(--utama); }
+.lampiran-box ul { margin:0; padding-left:18px; }
+.lampiran-box li { margin-bottom:8px; }
+
+footer { background:var(--utama); color:#fff; text-align:center; padding:10px; }
+
+@media (max-width:800px) {
+    header { flex-direction:column; align-items:center; text-align:center; }
+    .kategori { text-align:center; }
+    .media-row { grid-template-columns:1fr; }
+}
+
+/* ===== Dark mode ===== */
+[data-theme="dark"] { --utama:#8ab4f8; --terang:#1f2937; --teks:#e5e7eb; }
+[data-theme="dark"] body { background:#111827; }
+[data-theme="dark"] footer { background:#1f3b73; }
+[data-theme="dark"] a { color:#93c5fd; }
+[data-theme="dark"] .foto-profil,
+[data-theme="dark"] .galeri img { border-color:#8ab4f8; }
+
+.tombol-tema { position:fixed; top:12px; right:12px; z-index:10; border:2px solid var(--utama);
+    background:var(--terang); color:var(--teks); padding:6px 12px; font:inherit; cursor:pointer; }
+.tombol-tema:hover { background:var(--aksen); color:#fff; border-color:var(--aksen); }
+
+/* ===== Animasi & hover ===== */
+@keyframes muncul { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:none; } }
+.page > * { animation:muncul .6s ease both; }
+.page > main { animation-delay:.15s; }
+.page > footer { animation-delay:.3s; }
+
+.foto-profil { transition:transform .3s ease; }
+.foto-profil:hover { transform:scale(1.05) rotate(-1deg); }
+.box { transition:transform .25s ease, border-color .25s ease; }
+.box:hover { transform:translateY(-4px); border-color:var(--aksen); }
+.galeri img { transition:transform .25s ease; }
+.galeri img:hover { transform:scale(1.08); }
+.kategori a, .lampiran-box a { text-decoration:none; border-bottom:2px solid transparent; transition:border-color .2s; }
+.kategori a:hover, .lampiran-box a:hover { border-bottom-color:var(--aksen); }
+html { scroll-behavior:smooth; }
+
+@media (prefers-reduced-motion:reduce) {
+    *, *::before, *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+}
+
+</style>
+</head>
+<body>
+<button class="tombol-tema" id="tema" type="button">Mode Gelap</button>
+<div class="page">
+
+    <header>
+        <img class="foto-profil" src="images/3C_32.JPG" alt="Foto diri"
+             onerror="this.src='https://via.placeholder.com/200x230?text=Foto+Diri'">
+        <div class="biodata">
+            <h1>Seftia Aziza Eliana</h1>
+            <table>
+                <tr><td>NIM</td><td>: 0110226087</td></tr>
+                <tr><td>Program Studi</td><td>: Teknik Informatika</td></tr>
+                <tr><td>Tempat, Tgl Lahir</td><td>: Depok, 13 Juni 2007</td></tr>
+                <tr><td>Alamat</td><td>: Jln. Pekayon 1 No. 22</td></tr>
+                <tr><td>Email</td><td>: <a href="mailto:seftia.aziza@email.com">seftia.aziza@email.com</a></td></tr>
+                <tr><td>Telepon</td><td>: 0817-7089-1013</td></tr>
+            </table>
+        </div>
+        <nav class="kategori">
+            <h3>Kategori</h3>
+            <ul>
+                <li><a href="#deskripsi">Deskripsi</a></li>
+                <li><a href="#multimedia">Multimedia</a></li>
+                <li><a href="#lampiran">Lampiran</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <article id="deskripsi">
+            <section>
+                <h2>Tentang Saya</h2>
+                <p>Saya adalah mahasiswa Teknik Informatika yang tertarik pada pengembangan web dan desain antarmuka. Saya senang belajar teknologi baru dan membangun aplikasi yang mudah digunakan.</p>
+            </section>
+            <section>
+                <h2>Minat dan Tujuan</h2>
+                <p>Ke depan, saya ingin menjadi pengembang web yang menguasai front-end dan back-end, serta mampu bekerja dalam tim. Di waktu luang saya suka membaca, berolahraga, dan mengulik proyek kecil.</p>
+            </section>
+        </article>
+
+        <section id="multimedia" class="media-row">
+            <div class="box video-box">
+                <h3>Video Perkenalan</h3>
+                <video controls poster="images/foto-diri.jpg">
+                    <source src="video/video.mp4" type="video/mp4">
+                    Browser kamu tidak mendukung tag video.
+                </video>
+            </div>
+
+            <div class="box galeri-box">
+                <h3>Koleksi Foto</h3>
+                <div class="galeri">
+                    <img src="images/foto 1.jpeg" alt="Foto 1" onerror="this.src='https://via.placeholder.com/120?text=1'">
+                    <img src="images/foto 2.jpeg" alt="Foto 2" onerror="this.src='https://via.placeholder.com/120?text=2'">
+                    <img src="images/foto 3.jpeg" alt="Foto 3" onerror="this.src='https://via.placeholder.com/120?text=3'">
+                    <img src="images/foto 4.jpeg" alt="Foto 4" onerror="this.src='https://via.placeholder.com/120?text=4'">
+                </div>
+            </div>
+
+            <aside id="lampiran" class="box lampiran-box">
+                <h3>Attachments</h3>
+                <ul>
+                    <li><a href="files/cv.pdf" download>Download CV (PDF)</a></li>
+                    <li><a href="files/Portofolio.pdf" download>Download Portofolio (PDF)</a></li>
+                    <li><a href="files/Transkrip.pdf" download>Download Transkrip (PDF)</a></li>
+                </ul>
+            </aside>
+        </section>
+    </main>
+
+    <footer>&copy; 2026 Seftia Aziza Eliana - Teknik Informatika STT Terpadu Nurul Fikri</footer>
+</div>
+<script>
+    const root = document.documentElement, tombol = document.getElementById('tema');
+    function setTema(t) { root.setAttribute('data-theme', t); tombol.textContent = t === 'dark' ? 'Mode Terang' : 'Mode Gelap'; }
+    setTema(window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    tombol.addEventListener('click', () => setTema(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+</script>
+</body>
+</html>
